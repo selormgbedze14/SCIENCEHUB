@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure in Physics — Full Course</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=JetBrains+Mono:wght@300;400;500&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --cream: #ede8da;
+    --accent: #c8373b;
+    --accent2: #2a5c8f;
+    --gold: #b8933c;
+    --muted: #6b6355;
+    --rule: #c4bba8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Crimson Pro', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.75;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV SIDEBAR ─────────────────────────────── */
+  #sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px; height: 100vh;
+    background: var(--ink);
+    color: var(--paper);
+    overflow-y: auto;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    padding: 0 0 2rem;
+    transition: transform .35s cubic-bezier(.4,0,.2,1);
+  }
+  #sidebar-logo {
+    padding: 2rem 1.5rem 1rem;
+    border-bottom: 1px solid #333;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 900;
+    letter-spacing: .05em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  #sidebar-logo span { display: block; font-size: .65rem; font-weight: 300; color: #aaa; letter-spacing: .15em; margin-top: .2rem; font-family: 'JetBrains Mono', monospace; }
+  #sidebar nav { padding: 1rem 0; flex: 1; }
+  .nav-section-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: #666;
+    padding: .8rem 1.5rem .3rem;
+  }
+  .nav-item {
+    display: block;
+    padding: .5rem 1.5rem;
+    color: #bbb;
+    text-decoration: none;
+    font-family: 'Crimson Pro', serif;
+    font-size: .95rem;
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: all .2s;
+  }
+  .nav-item:hover { color: #fff; border-left-color: var(--gold); background: #1a1a1a; }
+  .nav-item.active { color: var(--gold); border-left-color: var(--accent); background: #1a1a1a; }
+  .nav-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    color: #555;
+    margin-right: .5rem;
+  }
+  #hamburger {
+    display: none;
+    position: fixed;
+    top: 1rem; left: 1rem;
+    z-index: 200;
+    background: var(--ink);
+    border: none;
+    color: var(--paper);
+    width: 40px; height: 40px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    border-radius: 4px;
+  }
+
+  /* ── MAIN CONTENT ────────────────────────────── */
+  #main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── HERO ─────────────────────────────────────── */
+  #hero {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 5rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  #hero::before {
+    content: 'P';
+    position: absolute;
+    right: -2rem; top: -3rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 22rem;
+    font-weight: 900;
+    color: #1a1a1a;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+  }
+  #hero .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+  #hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    position: relative;
+  }
+  #hero h1 em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  #hero .subtitle {
+    font-size: 1.15rem;
+    color: #aaa;
+    max-width: 520px;
+    font-weight: 300;
+    position: relative;
+  }
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 3rem;
+    border-top: 1px solid #333;
+    padding-top: 2rem;
+    position: relative;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+    color: #666;
+  }
+
+  /* ── SECTION ─────────────────────────────────── */
+  .course-section {
+    display: none;
+    padding: 3rem 4rem 5rem;
+    max-width: 900px;
+    animation: fadeIn .4s ease;
+  }
+  .course-section.visible { display: block; }
+  @keyframes fadeIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
+
+  .section-header {
+    border-bottom: 3px double var(--rule);
+    padding-bottom: 1.5rem;
+    margin-bottom: 2.5rem;
+  }
+  .section-eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .65rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .5rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem;
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .section-title em { color: var(--accent); font-style: italic; }
+
+  h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin: 2.5rem 0 .8rem;
+    color: var(--accent2);
+  }
+  h4 {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .85rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 1.5rem 0 .4rem;
+  }
+  p { margin-bottom: 1rem; color: #222; }
+
+  /* ── FORMULA BOX ─────────────────────────────── */
+  .formula-box {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1.5rem 2rem;
+    border-radius: 2px;
+    margin: 1.5rem 0;
+    border-left: 4px solid var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+  }
+  .formula-box .formula-main {
+    font-size: 1.5rem;
+    color: var(--gold);
+    letter-spacing: .05em;
+    margin-bottom: .5rem;
+  }
+  .formula-box .formula-desc {
+    font-size: .8rem;
+    color: #aaa;
+    line-height: 1.6;
+  }
+  .formula-box .formula-desc span { color: #ddd; }
+
+  /* ── CALLOUT ─────────────────────────────────── */
+  .callout {
+    border: 1px solid var(--rule);
+    background: var(--cream);
+    padding: 1.2rem 1.5rem;
+    border-radius: 2px;
+    margin: 1.5rem 0;
+    border-left: 4px solid var(--accent2);
+  }
+  .callout.red { border-left-color: var(--accent); }
+  .callout.gold { border-left-color: var(--gold); }
+  .callout-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .6rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: .4rem;
+  }
+
+  /* ── TABLE ───────────────────────────────────── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: .9rem;
+  }
+  .data-table th {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: .7rem 1rem;
+    text-align: left;
+  }
+  .data-table td {
+    padding: .65rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    font-family: 'Crimson Pro', serif;
+  }
+  .data-table tr:nth-child(even) td { background: var(--cream); }
+  .data-table tr:hover td { background: #e8e2d4; }
+
+  /* ── INTERACTIVE DEMO ────────────────────────── */
+  .demo-box {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 2rem;
+    margin: 2rem 0;
+  }
+  .demo-box h4 { margin-top: 0; }
+  .demo-controls { display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: flex-end; margin-bottom: 1.5rem; }
+  .demo-control { display: flex; flex-direction: column; gap: .4rem; }
+  .demo-control label { font-family: 'JetBrains Mono', monospace; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .demo-control input[type=range] { width: 160px; accent-color: var(--accent); }
+  .demo-control .val-display { font-family: 'JetBrains Mono', monospace; font-size: .8rem; color: var(--accent); text-align: center; }
+  .demo-result {
+    background: var(--ink);
+    color: var(--paper);
+    padding: 1rem 1.5rem;
+    border-radius: 2px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .9rem;
+    letter-spacing: .03em;
+  }
+  .demo-result .res-val { font-size: 1.4rem; color: var(--gold); }
+
+  /* ── QUIZ ─────────────────────────────────────── */
+  .quiz-card {
+    background: var(--cream);
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1.5rem 2rem;
+    margin: 1.5rem 0;
+  }
+  .quiz-q { font-size: 1.05rem; font-weight: 400; margin-bottom: 1rem; }
+  .quiz-options { display: flex; flex-direction: column; gap: .5rem; }
+  .quiz-opt {
+    background: #fff;
+    border: 1px solid var(--rule);
+    padding: .6rem 1rem;
+    border-radius: 2px;
+    cursor: pointer;
+    font-family: 'Crimson Pro', serif;
+    font-size: .95rem;
+    transition: all .2s;
+    text-align: left;
+  }
+  .quiz-opt:hover { border-color: var(--accent2); background: #f0eee8; }
+  .quiz-opt.correct { background: #e6f4ea; border-color: #4caf50; color: #2e7d32; }
+  .quiz-opt.wrong { background: #fdecea; border-color: var(--accent); color: var(--accent); }
+  .quiz-feedback { margin-top: .8rem; font-size: .9rem; color: var(--muted); font-style: italic; display: none; }
+  .quiz-feedback.show { display: block; }
+
+  /* ── VISUAL DIAGRAM ──────────────────────────── */
+  .svg-container {
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  svg text { font-family: 'JetBrains Mono', monospace; }
+
+  /* ── NAV BUTTONS ─────────────────────────────── */
+  .nav-buttons {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--rule);
+  }
+  .btn {
+    background: var(--ink);
+    color: var(--paper);
+    border: none;
+    padding: .7rem 2rem;
+    cursor: pointer;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .75rem;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    transition: background .2s;
+  }
+  .btn:hover { background: var(--accent); }
+  .btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--rule); }
+  .btn.secondary:hover { border-color: var(--ink); background: var(--cream); }
+  .btn:disabled { opacity: .3; cursor: default; }
+  .btn:disabled:hover { background: var(--ink); }
+
+  /* ── PROGRESS BAR ────────────────────────────── */
+  #progress-bar {
+    position: fixed;
+    top: 0; left: 260px;
+    height: 3px;
+    background: var(--accent);
+    transition: width .4s ease;
+    z-index: 99;
+  }
+
+  /* ── KEY TERM ────────────────────────────────── */
+  .term {
+    background: var(--ink);
+    color: var(--gold);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .8rem;
+    padding: .1em .4em;
+    border-radius: 2px;
+    letter-spacing: .03em;
+  }
+
+  /* ── EXAMPLE PROBLEM ─────────────────────────── */
+  .example {
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    margin: 1.5rem 0;
+    overflow: hidden;
+  }
+  .example-header {
+    background: var(--accent2);
+    color: #fff;
+    padding: .6rem 1.2rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: .7rem;
+    letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .example-body { padding: 1.2rem; }
+  .example-body .problem { font-style: italic; margin-bottom: .8rem; }
+  .example-body .solution { font-size: .95rem; }
+  .example-body .solution p { margin-bottom: .5rem; }
+
+  /* ── ANIMATION CANVAS ────────────────────────── */
+  canvas {
+    display: block;
+    border-radius: 4px;
+    border: 1px solid var(--rule);
+    margin: 1rem auto;
+  }
+
+  @media (max-width: 768px) {
+    #sidebar { transform: translateX(-260px); }
+    #sidebar.open { transform: translateX(0); }
+    #main { margin-left: 0; }
+    #hamburger { display: flex; align-items: center; justify-content: center; }
+    #hero { padding: 4rem 1.5rem 2.5rem; }
+    .course-section { padding: 2rem 1.5rem 4rem; }
+    #progress-bar { left: 0; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<button id="hamburger" onclick="toggleSidebar()">☰</button>
+
+<div id="progress-bar" style="width:0%"></div>
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div id="sidebar-logo">
+    Pressure<br>
+    <span>Physics Full Course</span>
+  </div>
+  <nav>
+    <div class="nav-section-label">Introduction</div>
+    <a class="nav-item active" onclick="goTo(0)"><span class="nav-num">00</span> Overview</a>
+
+    <div class="nav-section-label">Core Concepts</div>
+    <a class="nav-item" onclick="goTo(1)"><span class="nav-num">01</span> What is Pressure?</a>
+    <a class="nav-item" onclick="goTo(2)"><span class="nav-num">02</span> Pressure Formula</a>
+    <a class="nav-item" onclick="goTo(3)"><span class="nav-num">03</span> Units & Conversions</a>
+
+    <div class="nav-section-label">Fluid Pressure</div>
+    <a class="nav-item" onclick="goTo(4)"><span class="nav-num">04</span> Hydrostatic Pressure</a>
+    <a class="nav-item" onclick="goTo(5)"><span class="nav-num">05</span> Pascal's Principle</a>
+    <a class="nav-item" onclick="goTo(6)"><span class="nav-num">06</span> Atmospheric Pressure</a>
+    <a class="nav-item" onclick="goTo(7)"><span class="nav-num">07</span> Gauge vs. Absolute</a>
+
+    <div class="nav-section-label">Advanced Topics</div>
+    <a class="nav-item" onclick="goTo(8)"><span class="nav-num">08</span> Archimedes & Buoyancy</a>
+    <a class="nav-item" onclick="goTo(9)"><span class="nav-num">09</span> Bernoulli's Principle</a>
+    <a class="nav-item" onclick="goTo(10)"><span class="nav-num">10</span> Gas Laws & Pressure</a>
+
+    <div class="nav-section-label">Applications</div>
+    <a class="nav-item" onclick="goTo(11)"><span class="nav-num">11</span> Real-World Applications</a>
+    <a class="nav-item" onclick="goTo(12)"><span class="nav-num">12</span> Review & Quiz</a>
+  </nav>
+</aside>
+
+<!-- MAIN -->
+<main id="main">
+
+  <!-- HERO -->
+  <div id="hero">
+    <div class="eyebrow">Physics — Full Course</div>
+    <h1>The Science of<br><em>Pressure</em></h1>
+    <p class="subtitle">From the weight of the atmosphere to the lift of an aircraft wing — a complete guide to one of physics' most fundamental concepts.</p>
+    <div class="hero-stats">
+      <div class="stat"><span class="stat-num">13</span><span class="stat-label">Lessons</span></div>
+      <div class="stat"><span class="stat-num">12+</span><span class="stat-label">Worked Examples</span></div>
+      <div class="stat"><span class="stat-num">8</span><span class="stat-label">Interactives</span></div>
+      <div class="stat"><span class="stat-num">∞</span><span class="stat-label">Curiosity</span></div>
+    </div>
+  </div>
+
+  <!-- SECTION 0: Overview -->
+  <section class="course-section visible" id="sec-0">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 00</div>
+      <div class="section-title">Course <em>Overview</em></div>
+    </div>
+    <p>Pressure is one of the most pervasive concepts in all of physics. It governs how fluids behave, why ships float, how our blood circulates, why tires go flat, and how jet engines work. This course takes you from first principles to real-world mastery.</p>
+
+    <h3>What You'll Learn</h3>
+    <table class="data-table">
+      <tr><th>#</th><th>Topic</th><th>Key Ideas</th></tr>
+      <tr><td>01</td><td>What is Pressure?</td><td>Force, area, perpendicular action</td></tr>
+      <tr><td>02</td><td>Pressure Formula</td><td>P = F/A derivation and use</td></tr>
+      <tr><td>03</td><td>Units & Conversions</td><td>Pa, atm, psi, bar, mmHg</td></tr>
+      <tr><td>04</td><td>Hydrostatic Pressure</td><td>P = ρgh, depth dependence</td></tr>
+      <tr><td>05</td><td>Pascal's Principle</td><td>Hydraulic systems, transmission</td></tr>
+      <tr><td>06</td><td>Atmospheric Pressure</td><td>Barometers, altitude, weather</td></tr>
+      <tr><td>07</td><td>Gauge vs. Absolute</td><td>Reference points, measurement</td></tr>
+      <tr><td>08</td><td>Buoyancy</td><td>Archimedes' principle</td></tr>
+      <tr><td>09</td><td>Bernoulli's Principle</td><td>Flow speed vs. pressure</td></tr>
+      <tr><td>10</td><td>Gas Laws</td><td>Boyle's, Charles's, combined</td></tr>
+      <tr><td>11</td><td>Applications</td><td>Hydraulics, aviation, medicine</td></tr>
+      <tr><td>12</td><td>Review & Quiz</td><td>Self-assessment</td></tr>
+    </table>
+
+    <div class="callout gold">
+      <div class="callout-label">💡 How to Use This Course</div>
+      Use the <strong>sidebar</strong> to jump between topics, or press <strong>Next →</strong> to go chapter by chapter. Interactive calculators let you experiment with values in real time.
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" disabled>← Previous</button>
+      <button class="btn" onclick="goTo(1)">Next: What is Pressure? →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 1: What is Pressure -->
+  <section class="course-section" id="sec-1">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 01</div>
+      <div class="section-title">What is <em>Pressure?</em></div>
+    </div>
+
+    <p>Pressure is defined as the <strong>force applied perpendicular to a surface per unit area</strong>. Unlike force — which is a vector — pressure is a <em>scalar quantity</em>. It has magnitude but no direction.</p>
+
+    <h3>Intuitive Understanding</h3>
+    <p>Imagine standing on a hardwood floor in boots versus lying flat on it. Your weight (force) is the same, but the contact area changes drastically. Lying flat, you spread the force over a huge area — so the pressure on the floor is low. Wearing stiletto heels concentrates all your weight onto a tiny area, creating enormous pressure (and denting the floor!).</p>
+
+    <div class="svg-container">
+      <svg width="520" height="200" viewBox="0 0 520 200">
+        <!-- Boot -->
+        <rect x="30" y="60" width="80" height="120" rx="4" fill="#2a5c8f" opacity=".8"/>
+        <text x="70" y="45" text-anchor="middle" fill="#0d0d0d" font-size="11">Large Area</text>
+        <text x="70" y="195" text-anchor="middle" fill="#6b6355" font-size="10">LOW PRESSURE</text>
+        <text x="70" y="25" text-anchor="middle" fill="#2a5c8f" font-size="10">F = 700 N</text>
+        <line x1="70" y1="30" x2="70" y2="58" stroke="#2a5c8f" stroke-width="1.5" marker-end="url(#arr)"/>
+
+        <!-- Stiletto -->
+        <polygon points="230,60 250,60 250,180 237,180" fill="#c8373b" opacity=".8"/>
+        <text x="240" y="45" text-anchor="middle" fill="#0d0d0d" font-size="11">Tiny Area</text>
+        <text x="240" y="195" text-anchor="middle" fill="#6b6355" font-size="10">HIGH PRESSURE</text>
+        <text x="240" y="25" text-anchor="middle" fill="#c8373b" font-size="10">F = 700 N</text>
+        <line x1="240" y1="30" x2="240" y2="58" stroke="#c8373b" stroke-width="1.5" marker-end="url(#arr2)"/>
+
+        <!-- Knife -->
+        <polygon points="400,60 415,60 410,180 405,180" fill="#b8933c" opacity=".9"/>
+        <text x="407" y="45" text-anchor="middle" fill="#0d0d0d" font-size="11">Blade Edge</text>
+        <text x="407" y="195" text-anchor="middle" fill="#6b6355" font-size="10">EXTREME PRESSURE</text>
+        <text x="407" y="25" text-anchor="middle" fill="#b8933c" font-size="10">F = 50 N</text>
+        <line x1="407" y1="30" x2="407" y2="58" stroke="#b8933c" stroke-width="1.5" marker-end="url(#arr3)"/>
+
+        <defs>
+          <marker id="arr" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L0,8 L8,4 z" fill="#2a5c8f"/>
+          </marker>
+          <marker id="arr2" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L0,8 L8,4 z" fill="#c8373b"/>
+          </marker>
+          <marker id="arr3" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+            <path d="M0,0 L0,8 L8,4 z" fill="#b8933c"/>
+          </marker>
+        </defs>
+      </svg>
+    </div>
+
+    <h3>Key Properties of Pressure</h3>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+      <li style="margin-bottom:.5rem"><strong>Scalar quantity</strong> — only has magnitude, not direction</li>
+      <li style="margin-bottom:.5rem"><strong>Acts perpendicular</strong> to surfaces (for solid-surface contact)</li>
+      <li style="margin-bottom:.5rem"><strong>Fluid pressure acts in all directions</strong> equally at a point</li>
+      <li style="margin-bottom:.5rem"><strong>Increases with depth</strong> in fluids</li>
+      <li style="margin-bottom:.5rem"><strong>Transmitted equally</strong> throughout a fluid (Pascal)</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-label">📌 Key Distinction</div>
+      Force is a vector (has direction); pressure is a scalar (no direction). A 100 N force on 1 m² = 100 Pa. The same 100 N on 0.01 m² = 10,000 Pa. Same force, very different pressure!
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(0)">← Previous</button>
+      <button class="btn" onclick="goTo(2)">Next: Pressure Formula →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 2: Formula -->
+  <section class="course-section" id="sec-2">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 02</div>
+      <div class="section-title">The Pressure <em>Formula</em></div>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-main">P = F / A</div>
+      <div class="formula-desc">
+        <span>P</span> = Pressure (Pascals, Pa) &nbsp;|&nbsp;
+        <span>F</span> = Force (Newtons, N) &nbsp;|&nbsp;
+        <span>A</span> = Area (m²)
+      </div>
+    </div>
+
+    <p>This deceptively simple equation is the foundation of all pressure calculations. From it, we can also derive:</p>
+
+    <div class="formula-box">
+      <div class="formula-main">F = P × A</div>
+      <div class="formula-desc">Force exerted given pressure and area</div>
+    </div>
+    <div class="formula-box">
+      <div class="formula-main">A = F / P</div>
+      <div class="formula-desc">Area needed for a given force and pressure</div>
+    </div>
+
+    <h3>🎛️ Interactive Pressure Calculator</h3>
+
+    <div class="demo-box">
+      <h4>P = F / A Calculator</h4>
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Force (N)</label>
+          <input type="range" min="1" max="10000" value="500" id="force-slider" oninput="calcPressure()">
+          <div class="val-display" id="force-val">500 N</div>
+        </div>
+        <div class="demo-control">
+          <label>Area (cm²)</label>
+          <input type="range" min="1" max="500" value="100" id="area-slider" oninput="calcPressure()">
+          <div class="val-display" id="area-val">100 cm²</div>
+        </div>
+      </div>
+      <div class="demo-result" id="pressure-result">
+        Pressure: <span class="res-val">50,000 Pa</span> = 50 kPa
+      </div>
+    </div>
+
+    <h3>Worked Examples</h3>
+
+    <div class="example">
+      <div class="example-header">Example 01 — The Nail</div>
+      <div class="example-body">
+        <p class="problem">A carpenter hammers a nail with 400 N of force. The nail tip has an area of 0.0001 m² (1 cm²). What pressure does the nail exert?</p>
+        <div class="solution">
+          <p>P = F / A = 400 / 0.0001 = <strong>4,000,000 Pa = 4 MPa</strong></p>
+          <p>This is 40 times atmospheric pressure — enough to pierce most woods!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="example">
+      <div class="example-header">Example 02 — The Elephant</div>
+      <div class="example-body">
+        <p class="problem">An elephant weighs 60,000 N. Each of its 4 feet has an area of 0.05 m². What pressure does it exert on the ground?</p>
+        <div class="solution">
+          <p>Total area = 4 × 0.05 = 0.2 m²</p>
+          <p>P = 60,000 / 0.2 = <strong>300,000 Pa = 300 kPa</strong></p>
+          <p>Surprisingly, this is less than the pressure from high heels!</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(1)">← Previous</button>
+      <button class="btn" onclick="goTo(3)">Next: Units & Conversions →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 3: Units -->
+  <section class="course-section" id="sec-3">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 03</div>
+      <div class="section-title">Units &amp; <em>Conversions</em></div>
+    </div>
+
+    <p>Pressure appears in many unit systems depending on the field. The SI unit is the <span class="term">Pascal (Pa)</span>, but you'll encounter others constantly.</p>
+
+    <h3>The Pascal</h3>
+    <p>Named after Blaise Pascal, 1 Pa = 1 N/m². It is a rather small unit — atmospheric pressure at sea level is about 101,325 Pa (roughly 100 kPa or 1 bar).</p>
+
+    <table class="data-table">
+      <tr><th>Unit</th><th>Symbol</th><th>Equal to (Pa)</th><th>Common Use</th></tr>
+      <tr><td>Pascal</td><td>Pa</td><td>1</td><td>SI standard, science</td></tr>
+      <tr><td>Kilopascal</td><td>kPa</td><td>1,000</td><td>Meteorology, engineering</td></tr>
+      <tr><td>Megapascal</td><td>MPa</td><td>1,000,000</td><td>Material stress, hydraulics</td></tr>
+      <tr><td>Atmosphere</td><td>atm</td><td>101,325</td><td>Chemistry, diving</td></tr>
+      <tr><td>Bar</td><td>bar</td><td>100,000</td><td>Meteorology, industry</td></tr>
+      <tr><td>Millibar</td><td>mbar</td><td>100</td><td>Weather maps</td></tr>
+      <tr><td>mmHg / Torr</td><td>mmHg</td><td>133.322</td><td>Medicine (blood pressure)</td></tr>
+      <tr><td>PSI</td><td>psi</td><td>6,894.76</td><td>Tyres, USA engineering</td></tr>
+    </table>
+
+    <h3>🎛️ Unit Converter</h3>
+    <div class="demo-box">
+      <h4>Convert Pressure Units</h4>
+      <div class="demo-controls" style="flex-direction:column; align-items:flex-start;">
+        <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+          <input type="number" id="unit-input" value="101325" style="padding:.5rem; border:1px solid #ccc; font-family:'JetBrains Mono',monospace; font-size:.9rem; width:130px;" oninput="convertUnits()">
+          <select id="unit-from" onchange="convertUnits()" style="padding:.5rem; font-family:'JetBrains Mono',monospace; font-size:.85rem;">
+            <option value="1">Pa</option>
+            <option value="1000">kPa</option>
+            <option value="101325">atm</option>
+            <option value="100000">bar</option>
+            <option value="133.322">mmHg</option>
+            <option value="6894.76">psi</option>
+          </select>
+        </div>
+      </div>
+      <div class="demo-result" id="unit-result" style="margin-top:1rem; line-height:2;"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(2)">← Previous</button>
+      <button class="btn" onclick="goTo(4)">Next: Hydrostatic Pressure →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 4: Hydrostatic -->
+  <section class="course-section" id="sec-4">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 04</div>
+      <div class="section-title">Hydrostatic <em>Pressure</em></div>
+    </div>
+
+    <p>When a fluid is at rest (<em>hydro</em> = water, <em>static</em> = at rest), the pressure at any point depends only on the <strong>depth</strong> and the <strong>density of the fluid</strong>.</p>
+
+    <div class="formula-box">
+      <div class="formula-main">P = ρgh</div>
+      <div class="formula-desc">
+        <span>ρ (rho)</span> = fluid density (kg/m³) &nbsp;|&nbsp;
+        <span>g</span> = 9.81 m/s² &nbsp;|&nbsp;
+        <span>h</span> = depth (m)<br>
+        Total absolute pressure: <span>P_abs = P_atm + ρgh</span>
+      </div>
+    </div>
+
+    <h3>Why Depth Matters, Not Volume</h3>
+    <p>A small narrow tube 10 m deep and a massive lake 10 m deep both have the <em>same</em> pressure at the bottom. This is known as the <strong>hydrostatic paradox</strong> — the shape of the container doesn't matter, only depth!</p>
+
+    <div class="svg-container">
+      <svg width="480" height="220" viewBox="0 0 480 220">
+        <!-- Tank 1: narrow -->
+        <rect x="40" y="30" width="60" height="160" rx="2" fill="#2a5c8f" opacity=".15" stroke="#2a5c8f" stroke-width="1.5"/>
+        <text x="70" y="22" text-anchor="middle" fill="#0d0d0d" font-size="10">Narrow Tank</text>
+        <text x="70" y="205" text-anchor="middle" fill="#c8373b" font-size="10">P = ρg·10m</text>
+        <line x1="40" y1="30" x2="100" y2="30" stroke="#2a5c8f" stroke-width="1" stroke-dasharray="4,2"/>
+        <text x="103" y="33" fill="#6b6355" font-size="9">h=10m</text>
+        <line x1="40" y1="190" x2="100" y2="190" stroke="#c8373b" stroke-width="2"/>
+
+        <!-- Tank 2: wide -->
+        <rect x="200" y="30" width="200" height="160" rx="2" fill="#2a5c8f" opacity=".12" stroke="#2a5c8f" stroke-width="1.5"/>
+        <text x="300" y="22" text-anchor="middle" fill="#0d0d0d" font-size="10">Wide Lake</text>
+        <text x="300" y="205" text-anchor="middle" fill="#c8373b" font-size="10">P = ρg·10m (same!)</text>
+        <line x1="200" y1="30" x2="400" y2="30" stroke="#2a5c8f" stroke-width="1" stroke-dasharray="4,2"/>
+        <line x1="200" y1="190" x2="400" y2="190" stroke="#c8373b" stroke-width="2"/>
+
+        <!-- Equal sign -->
+        <text x="160" y="115" text-anchor="middle" fill="#b8933c" font-size="28" font-weight="bold">=</text>
+      </svg>
+    </div>
+
+    <h3>🎛️ Depth Pressure Calculator</h3>
+    <div class="demo-box">
+      <h4>Pressure at Depth in a Fluid</h4>
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Depth (m)</label>
+          <input type="range" min="0" max="200" value="10" id="depth-sl" oninput="calcHydro()">
+          <div class="val-display" id="depth-val">10 m</div>
+        </div>
+        <div class="demo-control">
+          <label>Fluid</label>
+          <select id="fluid-sel" onchange="calcHydro()" style="padding:.4rem; font-size:.85rem; font-family:'JetBrains Mono',monospace;">
+            <option value="1000">Freshwater (1000)</option>
+            <option value="1025">Seawater (1025)</option>
+            <option value="13600">Mercury (13600)</option>
+            <option value="800">Oil (~800)</option>
+          </select>
+        </div>
+      </div>
+      <div class="demo-result" id="hydro-result"></div>
+    </div>
+
+    <div class="example">
+      <div class="example-header">Example — Ocean Depth</div>
+      <div class="example-body">
+        <p class="problem">What is the water pressure at the Mariana Trench (depth ≈ 11,000 m)?</p>
+        <div class="solution">
+          <p>P = ρgh = 1025 × 9.81 × 11,000 = <strong>≈ 110,600,000 Pa = 110.6 MPa</strong></p>
+          <p>That's about 1,090 atmospheres — enough to crush any unprotected human body instantly.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(3)">← Previous</button>
+      <button class="btn" onclick="goTo(5)">Next: Pascal's Principle →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 5: Pascal -->
+  <section class="course-section" id="sec-5">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 05</div>
+      <div class="section-title">Pascal's <em>Principle</em></div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-label">🔑 Pascal's Principle</div>
+      <strong>"A change in pressure applied to an enclosed fluid is transmitted undiminished to every point of the fluid and to the walls of its container."</strong>
+    </div>
+
+    <p>This principle, discovered by Blaise Pascal in 1653, is the foundation of all <strong>hydraulic systems</strong>. It means that if you push on one side of a fluid, that pressure instantly appears everywhere in the fluid — and you can use this to amplify force.</p>
+
+    <h3>The Hydraulic Lever</h3>
+    <p>A hydraulic system uses two pistons connected by an incompressible fluid. Since pressure is equal throughout:</p>
+
+    <div class="formula-box">
+      <div class="formula-main">F₁/A₁ = F₂/A₂</div>
+      <div class="formula-desc">
+        <span>F₁</span> = input force &nbsp;|&nbsp; <span>A₁</span> = input area &nbsp;|&nbsp;
+        <span>F₂</span> = output force &nbsp;|&nbsp; <span>A₂</span> = output area<br>
+        Therefore: <span>F₂ = F₁ × (A₂/A₁)</span> — force is amplified!
+      </div>
+    </div>
+
+    <div class="svg-container">
+      <canvas id="hydraulic-canvas" width="500" height="200"></canvas>
+    </div>
+
+    <h3>🎛️ Hydraulic System Calculator</h3>
+    <div class="demo-box">
+      <h4>Hydraulic Force Amplifier</h4>
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Input Force F₁ (N)</label>
+          <input type="range" min="10" max="1000" value="100" id="f1-sl" oninput="calcPascal()">
+          <div class="val-display" id="f1-val">100 N</div>
+        </div>
+        <div class="demo-control">
+          <label>Input Area A₁ (cm²)</label>
+          <input type="range" min="1" max="100" value="5" id="a1-sl" oninput="calcPascal()">
+          <div class="val-display" id="a1-val">5 cm²</div>
+        </div>
+        <div class="demo-control">
+          <label>Output Area A₂ (cm²)</label>
+          <input type="range" min="1" max="500" value="50" id="a2-sl" oninput="calcPascal()">
+          <div class="val-display" id="a2-val">50 cm²</div>
+        </div>
+      </div>
+      <div class="demo-result" id="pascal-result"></div>
+    </div>
+
+    <h3>Real-World Applications</h3>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+      <li style="margin-bottom:.5rem"><strong>Car brakes</strong> — small pedal force → huge braking force at all 4 wheels</li>
+      <li style="margin-bottom:.5rem"><strong>Hydraulic jacks</strong> — lift 2-tonne cars with hand pressure</li>
+      <li style="margin-bottom:.5rem"><strong>Excavators & bulldozers</strong> — massive digging forces from small engines</li>
+      <li style="margin-bottom:.5rem"><strong>Dental chairs</strong> — smooth, powerful positioning</li>
+      <li style="margin-bottom:.5rem"><strong>Aircraft landing gear</strong> — absorb enormous landing forces</li>
+    </ul>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(4)">← Previous</button>
+      <button class="btn" onclick="goTo(6)">Next: Atmospheric Pressure →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 6: Atmospheric -->
+  <section class="course-section" id="sec-6">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 06</div>
+      <div class="section-title">Atmospheric <em>Pressure</em></div>
+    </div>
+
+    <p>We live at the bottom of a vast ocean of air. The weight of all that air above us creates <strong>atmospheric pressure</strong>. At sea level, this is approximately:</p>
+
+    <div class="formula-box">
+      <div class="formula-main">P_atm = 101,325 Pa ≈ 1 atm ≈ 1.013 bar</div>
+      <div class="formula-desc">Standard atmospheric pressure at sea level (15°C)</div>
+    </div>
+
+    <h3>The Barometer</h3>
+    <p>Evangelista Torricelli invented the barometer in 1643. He filled a tube with mercury and inverted it in a dish. The atmosphere pushed mercury up the tube to a height of about 760 mm — this gave us the unit <span class="term">mmHg</span>.</p>
+
+    <div class="formula-box">
+      <div class="formula-main">P_atm = ρ_mercury × g × h = 13,600 × 9.81 × 0.760 ≈ 101,325 Pa</div>
+      <div class="formula-desc">Barometric derivation</div>
+    </div>
+
+    <h3>Pressure vs. Altitude</h3>
+    <p>Atmospheric pressure drops as you go higher — there's simply less air above you. This follows an exponential relationship:</p>
+
+    <div class="formula-box">
+      <div class="formula-main">P = P₀ · e^(−h/H)</div>
+      <div class="formula-desc">
+        <span>P₀</span> = sea-level pressure &nbsp;|&nbsp;
+        <span>h</span> = altitude (m) &nbsp;|&nbsp;
+        <span>H</span> ≈ 8,500 m (scale height of atmosphere)
+      </div>
+    </div>
+
+    <table class="data-table">
+      <tr><th>Location / Altitude</th><th>Pressure (kPa)</th><th>% of sea level</th></tr>
+      <tr><td>Dead Sea (−430 m)</td><td>~106</td><td>~105%</td></tr>
+      <tr><td>Sea Level (0 m)</td><td>101.3</td><td>100%</td></tr>
+      <tr><td>Denver, USA (1,600 m)</td><td>~84</td><td>83%</td></tr>
+      <tr><td>Machu Picchu (2,430 m)</td><td>~75</td><td>74%</td></tr>
+      <tr><td>Summit of Everest (8,849 m)</td><td>~33</td><td>33%</td></tr>
+      <tr><td>Cruising altitude (~12,000 m)</td><td>~20</td><td>20%</td></tr>
+
+    </table>
+
+    <div class="callout">
+      <div class="callout-label">🌬️ Why don't we feel atmospheric pressure?</div>
+      Because the pressure inside our bodies equals the pressure outside — our cells are pressurised to match the environment. Astronauts in vacuum must wear pressurised suits or their blood would boil (technically: the water in their blood would vaporise).
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(5)">← Previous</button>
+      <button class="btn" onclick="goTo(7)">Next: Gauge vs. Absolute →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 7: Gauge -->
+  <section class="course-section" id="sec-7">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 07</div>
+      <div class="section-title">Gauge vs. <em>Absolute</em> Pressure</div>
+    </div>
+
+    <p>There are two reference points you can use when measuring pressure. Understanding which one is being used is crucial in engineering and science.</p>
+
+    <div class="formula-box">
+      <div class="formula-main">P_abs = P_gauge + P_atm</div>
+      <div class="formula-desc">
+        <span>P_abs</span> = absolute pressure (measured from perfect vacuum = 0) <br>
+        <span>P_gauge</span> = gauge pressure (measured from atmospheric pressure = 0) <br>
+        <span>P_atm</span> ≈ 101,325 Pa at sea level
+      </div>
+    </div>
+
+    <div class="svg-container">
+      <svg width="460" height="220" viewBox="0 0 460 220">
+        <!-- Vacuum line -->
+        <line x1="30" y1="200" x2="430" y2="200" stroke="#0d0d0d" stroke-width="2"/>
+        <text x="30" y="215" fill="#0d0d0d" font-size="9">Absolute Zero (Vacuum)</text>
+
+        <!-- Atm line -->
+        <line x1="30" y1="130" x2="430" y2="130" stroke="#2a5c8f" stroke-width="2" stroke-dasharray="6,3"/>
+        <text x="30" y="125" fill="#2a5c8f" font-size="9">Atmospheric Pressure (~101 kPa)</text>
+
+        <!-- A: sub-atmospheric -->
+        <rect x="60" y="155" width="80" height="45" fill="#c8373b" opacity=".4" rx="2"/>
+        <text x="100" y="148" text-anchor="middle" fill="#0d0d0d" font-size="9">Vacuum Gauge</text>
+        <text x="100" y="185" text-anchor="middle" fill="#c8373b" font-size="9">P_gauge &lt; 0</text>
+
+        <!-- B: above atm -->
+        <rect x="220" y="60" width="100" height="70" fill="#2a5c8f" opacity=".4" rx="2"/>
+        <text x="270" y="50" text-anchor="middle" fill="#0d0d0d" font-size="9">Tyre Pressure</text>
+        <text x="270" y="100" text-anchor="middle" fill="#2a5c8f" font-size="9">P_gauge &gt; 0</text>
+
+        <!-- Arrows -->
+        <line x1="350" y1="200" x2="350" y2="60" stroke="#b8933c" stroke-width="1.5" marker-end="url(#arr4)"/>
+        <text x="355" y="140" fill="#b8933c" font-size="9">P_abs</text>
+        <line x1="380" y1="130" x2="380" y2="60" stroke="#b8933c" stroke-width="1.5" marker-end="url(#arr5)"/>
+        <text x="385" y="100" fill="#b8933c" font-size="9">P_gauge</text>
+
+        <defs>
+          <marker id="arr4" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#b8933c"/></marker>
+          <marker id="arr5" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#b8933c"/></marker>
+        </defs>
+      </svg>
+    </div>
+
+    <h3>Practical Examples</h3>
+    <table class="data-table">
+      <tr><th>Context</th><th>Gauge Pressure</th><th>Absolute Pressure</th></tr>
+      <tr><td>Car tyre (recommended 32 psi)</td><td>32 psi / 220 kPa</td><td>~321 kPa</td></tr>
+      <tr><td>Blood pressure (120/80 mmHg)</td><td>120/80 mmHg gauge</td><td>~261/207 mmHg abs.</td></tr>
+      <tr><td>SCUBA tank</td><td>~200 bar gauge</td><td>~201 bar abs.</td></tr>
+      <tr><td>Perfect vacuum</td><td>−101.3 kPa</td><td>0 Pa</td></tr>
+    </table>
+
+    <div class="callout gold">
+      <div class="callout-label">⚠️ Engineering Note</div>
+      Most everyday instruments (tyre gauges, blood pressure monitors) measure <strong>gauge pressure</strong>. Thermodynamic equations (like ideal gas law) always require <strong>absolute pressure</strong>. Mixing them up is a very common — and dangerous — error!
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(6)">← Previous</button>
+      <button class="btn" onclick="goTo(8)">Next: Archimedes & Buoyancy →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 8: Archimedes -->
+  <section class="course-section" id="sec-8">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 08</div>
+      <div class="section-title">Archimedes &amp; <em>Buoyancy</em></div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-label">🛁 Archimedes' Principle</div>
+      <strong>"An object immersed in a fluid experiences an upward buoyant force equal to the weight of fluid displaced."</strong>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-main">F_b = ρ_fluid × g × V_displaced</div>
+      <div class="formula-desc">
+        <span>F_b</span> = buoyant force (N) &nbsp;|&nbsp;
+        <span>ρ_fluid</span> = density of fluid (kg/m³) &nbsp;|&nbsp;
+        <span>V_displaced</span> = volume submerged (m³)
+      </div>
+    </div>
+
+    <h3>Why Things Float or Sink</h3>
+    <p>An object floats when the buoyant force ≥ its weight. This happens when the object's average density ≤ fluid density.</p>
+
+    <table class="data-table">
+      <tr><th>Condition</th><th>Result</th><th>Example</th></tr>
+      <tr><td>ρ_object &lt; ρ_fluid</td><td>Floats</td><td>Wood in water, ship</td></tr>
+      <tr><td>ρ_object = ρ_fluid</td><td>Neutral buoyancy</td><td>Submarine hovering</td></tr>
+      <tr><td>ρ_object &gt; ρ_fluid</td><td>Sinks</td><td>Rock in water</td></tr>
+    </table>
+
+    <h3>How Steel Ships Float</h3>
+    <p>Steel has a density of ~7,800 kg/m³ — far denser than water. Yet ships float because the ship's hull encloses a huge volume of air. The <em>average</em> density of the ship + enclosed air is less than water, so it floats.</p>
+
+    <div class="example">
+      <div class="example-header">Example — Floating Log</div>
+      <div class="example-body">
+        <p class="problem">A log of volume 0.5 m³ and density 600 kg/m³ floats in freshwater (ρ = 1000 kg/m³). What fraction is submerged?</p>
+        <div class="solution">
+          <p>Fraction submerged = ρ_object / ρ_fluid = 600/1000 = <strong>0.6 = 60%</strong></p>
+          <p>So 40% of the log sticks out above the waterline.</p>
+        </div>
+      </div>
+    </div>
+
+    <h3>🎛️ Buoyancy Calculator</h3>
+    <div class="demo-box">
+      <h4>Buoyant Force Calculator</h4>
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Volume (litres)</label>
+          <input type="range" min="1" max="1000" value="100" id="vol-sl" oninput="calcBuoy()">
+          <div class="val-display" id="vol-val">100 L</div>
+        </div>
+        <div class="demo-control">
+          <label>Fluid density (kg/m³)</label>
+          <input type="range" min="800" max="14000" value="1000" id="rho-sl" oninput="calcBuoy()">
+          <div class="val-display" id="rho-val">1000 kg/m³</div>
+        </div>
+      </div>
+      <div class="demo-result" id="buoy-result"></div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(7)">← Previous</button>
+      <button class="btn" onclick="goTo(9)">Next: Bernoulli's Principle →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 9: Bernoulli -->
+  <section class="course-section" id="sec-9">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 09</div>
+      <div class="section-title">Bernoulli's <em>Principle</em></div>
+    </div>
+
+    <div class="callout red">
+      <div class="callout-label">🌊 Bernoulli's Principle</div>
+      <strong>"In a flowing fluid, where velocity increases, pressure decreases — and vice versa."</strong>
+    </div>
+
+    <div class="formula-box">
+      <div class="formula-main">P + ½ρv² + ρgh = constant</div>
+      <div class="formula-desc">
+        <span>P</span> = static pressure &nbsp;|&nbsp;
+        <span>½ρv²</span> = dynamic (kinetic) pressure &nbsp;|&nbsp;
+        <span>ρgh</span> = hydrostatic pressure<br>
+        This is the <span>conservation of energy</span> applied to fluid flow.
+      </div>
+    </div>
+
+    <h3>The Venturi Effect</h3>
+    <p>When a fluid flows through a constricted section of pipe, it speeds up. By Bernoulli, the pressure must decrease. This is the Venturi effect, used in carburettors, flow meters, and medical nebulisers.</p>
+
+    <div class="svg-container">
+      <svg width="480" height="160" viewBox="0 0 480 160">
+        <!-- Wide pipe left -->
+        <rect x="10" y="50" width="140" height="70" rx="0" fill="#2a5c8f" opacity=".15" stroke="#2a5c8f" stroke-width="2"/>
+        <!-- Narrow middle -->
+        <polygon points="150,50 290,70 290,90 150,120" fill="#2a5c8f" opacity=".12" stroke="#2a5c8f" stroke-width="1.5"/>
+        <rect x="290" y="70" width="100" height="20" fill="#2a5c8f" opacity=".25" stroke="#2a5c8f" stroke-width="1.5"/>
+        <!-- Wide pipe right -->
+        <polygon points="390,70 390,90 460,50 460,120" fill="#2a5c8f" opacity=".12" stroke="#2a5c8f" stroke-width="1.5"/>
+
+        <!-- Velocity arrows -->
+        <text x="75" y="35" text-anchor="middle" fill="#2a5c8f" font-size="10">v₁ (slow)</text>
+        <text x="340" y="60" text-anchor="middle" fill="#c8373b" font-size="10">v₂ (fast!)</text>
+        <!-- Pressure indicators -->
+        <text x="75" y="140" text-anchor="middle" fill="#2a5c8f" font-size="9">P₁ HIGH</text>
+        <text x="340" y="105" text-anchor="middle" fill="#c8373b" font-size="9">P₂ LOW</text>
+
+        <!-- Flow arrows -->
+        <line x1="20" y1="85" x2="130" y2="85" stroke="#2a5c8f" stroke-width="2" marker-end="url(#fArr)"/>
+        <line x1="295" y1="80" x2="380" y2="80" stroke="#c8373b" stroke-width="2" marker-end="url(#fArr2)"/>
+        <defs>
+          <marker id="fArr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#2a5c8f"/></marker>
+          <marker id="fArr2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L0,8 L8,4 z" fill="#c8373b"/></marker>
+        </defs>
+      </svg>
+    </div>
+
+    <h3>Applications of Bernoulli's Principle</h3>
+    <table class="data-table">
+      <tr><th>Application</th><th>How it uses Bernoulli</th></tr>
+      <tr><td>Aircraft wings (lift)</td><td>Curved top surface = faster air = lower pressure above wing → lift upward</td></tr>
+      <tr><td>Aerofoils & sails</td><td>Same principle as aircraft wings</td></tr>
+      <tr><td>Carburettor</td><td>High-speed air through venturi draws fuel into stream</td></tr>
+      <tr><td>Atomiser / perfume spray</td><td>Fast air over a tube drops pressure, drawing liquid up</td></tr>
+      <tr><td>Curveball in baseball</td><td>Spin creates asymmetric flow speeds → asymmetric pressure → curve</td></tr>
+    </table>
+
+    <div class="callout">
+      <div class="callout-label">⚠️ Common Misconception</div>
+      Aircraft wings do <em>not</em> generate lift solely because air must "catch up" at the trailing edge (the "equal transit time" fallacy). Lift arises primarily because the wing deflects air downward (Newton's 3rd Law) AND due to Bernoulli pressure differences from the wing's shape.
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(8)">← Previous</button>
+      <button class="btn" onclick="goTo(10)">Next: Gas Laws →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 10: Gas Laws -->
+  <section class="course-section" id="sec-10">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 10</div>
+      <div class="section-title">Gas Laws &amp; <em>Pressure</em></div>
+    </div>
+
+    <p>Gases are highly compressible, making the relationship between pressure, volume, and temperature especially important. Three classical gas laws govern this:</p>
+
+    <h3>Boyle's Law (isothermal)</h3>
+    <div class="formula-box">
+      <div class="formula-main">P₁V₁ = P₂V₂ &nbsp;&nbsp; (constant T)</div>
+      <div class="formula-desc">At constant temperature, pressure and volume are inversely proportional.</div>
+    </div>
+
+    <h3>Charles's Law (isobaric)</h3>
+    <div class="formula-box">
+      <div class="formula-main">V₁/T₁ = V₂/T₂ &nbsp;&nbsp; (constant P)</div>
+      <div class="formula-desc">At constant pressure, volume is directly proportional to absolute temperature.</div>
+    </div>
+
+    <h3>Gay-Lussac's Law (isochoric)</h3>
+    <div class="formula-box">
+      <div class="formula-main">P₁/T₁ = P₂/T₂ &nbsp;&nbsp; (constant V)</div>
+      <div class="formula-desc">At constant volume, pressure is directly proportional to absolute temperature. (Why pressure cookers work!)</div>
+    </div>
+
+    <h3>The Ideal Gas Law</h3>
+    <div class="formula-box">
+      <div class="formula-main">PV = nRT</div>
+      <div class="formula-desc">
+        <span>P</span> = absolute pressure (Pa) &nbsp;|&nbsp;
+        <span>V</span> = volume (m³) &nbsp;|&nbsp;
+        <span>n</span> = moles of gas &nbsp;|&nbsp;
+        <span>R</span> = 8.314 J/(mol·K) &nbsp;|&nbsp;
+        <span>T</span> = temperature in Kelvin
+      </div>
+    </div>
+
+    <h3>🎛️ Boyle's Law Explorer</h3>
+    <div class="demo-box">
+      <h4>P₁V₁ = P₂V₂</h4>
+      <div class="demo-controls">
+        <div class="demo-control">
+          <label>Initial Pressure P₁ (kPa)</label>
+          <input type="range" min="10" max="1000" value="100" id="p1-sl" oninput="calcBoyle()">
+          <div class="val-display" id="p1-val">100 kPa</div>
+        </div>
+        <div class="demo-control">
+          <label>Initial Volume V₁ (L)</label>
+          <input type="range" min="1" max="100" value="20" id="v1-sl" oninput="calcBoyle()">
+          <div class="val-display" id="v1-val">20 L</div>
+        </div>
+        <div class="demo-control">
+          <label>New Volume V₂ (L)</label>
+          <input type="range" min="1" max="200" value="10" id="v2-sl" oninput="calcBoyle()">
+          <div class="val-display" id="v2-val">10 L</div>
+        </div>
+      </div>
+      <div class="demo-result" id="boyle-result"></div>
+    </div>
+
+    <div class="example">
+      <div class="example-header">Example — Scuba Tank</div>
+      <div class="example-body">
+        <p class="problem">A scuba tank contains 12 L of air at 200 bar. If expanded to 1 bar (surface pressure), what volume does the gas occupy?</p>
+        <div class="solution">
+          <p>P₁V₁ = P₂V₂ → V₂ = (200 × 12) / 1 = <strong>2,400 L = 2.4 m³</strong></p>
+          <p>A "12 litre" tank actually holds 2,400 litres worth of breathing air — enough for ~60 minutes at the surface.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(9)">← Previous</button>
+      <button class="btn" onclick="goTo(11)">Next: Real-World Applications →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 11: Applications -->
+  <section class="course-section" id="sec-11">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 11</div>
+      <div class="section-title">Real-World <em>Applications</em></div>
+    </div>
+
+    <p>Pressure physics underpins virtually every field of engineering, medicine, earth science, and technology. Here's a tour:</p>
+
+    <h3>🩺 Medicine & Biology</h3>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+      <li style="margin-bottom:.5rem"><strong>Blood pressure</strong> — systolic/diastolic measured in mmHg. Normal: 120/80.</li>
+      <li style="margin-bottom:.5rem"><strong>Intraocular pressure</strong> — glaucoma is caused by excess pressure inside the eye.</li>
+      <li style="margin-bottom:.5rem"><strong>Ventilators</strong> — control lung pressure in ICUs.</li>
+      <li style="margin-bottom:.5rem"><strong>Hyperbaric chambers</strong> — treat decompression sickness (the bends) with elevated pressure.</li>
+    </ul>
+
+    <h3>✈️ Aviation</h3>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+      <li style="margin-bottom:.5rem"><strong>Lift</strong> — Bernoulli pressure difference across wings.</li>
+      <li style="margin-bottom:.5rem"><strong>Cabin pressurisation</strong> — maintained at ~0.75 atm equivalent (≈8,000 ft altitude).</li>
+      <li style="margin-bottom:.5rem"><strong>Pitot tubes</strong> — measure airspeed by comparing static and dynamic pressure.</li>
+    </ul>
+
+    <h3>🏭 Engineering</h3>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+      <li style="margin-bottom:.5rem"><strong>Hydraulic systems</strong> — excavators, car lifts, presses (Pascal's principle).</li>
+      <li style="margin-bottom:.5rem"><strong>Steam engines & turbines</strong> — high-pressure steam drives pistons/blades.</li>
+      <li style="margin-bottom:.5rem"><strong>Water towers</strong> — gravity pressure ensures domestic water supply.</li>
+      <li style="margin-bottom:.5rem"><strong>Pressure cookers</strong> — elevated pressure raises boiling point of water to ~120°C.</li>
+    </ul>
+
+    <h3>🌊 Oceanography & Geoscience</h3>
+    <ul style="margin-left:1.5rem; margin-bottom:1rem;">
+      <li style="margin-bottom:.5rem"><strong>Deep-sea exploration</strong> — ROVs must withstand 600+ atm at deepest points.</li>
+      <li style="margin-bottom:.5rem"><strong>Tectonic pressure</strong> — rock metamorphism driven by immense geological pressure.</li>
+      <li style="margin-bottom:.5rem"><strong>Weather forecasting</strong> — isobars (lines of equal pressure) on weather maps show highs and lows.</li>
+    </ul>
+
+    <h3>🔬 Everyday Life</h3>
+    <table class="data-table">
+      <tr><th>Object</th><th>Pressure Involved</th></tr>
+      <tr><td>Car tyre</td><td>~220 kPa gauge</td></tr>
+      <tr><td>Espresso machine</td><td>9 bar (~900 kPa) forces water through coffee</td></tr>
+      <tr><td>Champagne bottle</td><td>~6 atm (three times a car tyre!)</td></tr>
+      <tr><td>Diamond synthesis</td><td>~50,000 atm (5 GPa)</td></tr>
+      <tr><td>Potato pressure cooker</td><td>~1.2 atm gauge</td></tr>
+    </table>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(10)">← Previous</button>
+      <button class="btn" onclick="goTo(12)">Next: Review & Quiz →</button>
+    </div>
+  </section>
+
+  <!-- SECTION 12: Quiz -->
+  <section class="course-section" id="sec-12">
+    <div class="section-header">
+      <div class="section-eyebrow">Chapter 12</div>
+      <div class="section-title">Review &amp; <em>Quiz</em></div>
+    </div>
+
+    <p>Test your understanding! Click an option to see if you're right.</p>
+
+    <div class="quiz-card">
+      <div class="quiz-q">1. A force of 200 N is applied to an area of 0.04 m². What is the pressure?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q1')">8 Pa</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q1')">800 Pa</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q1')">5,000 Pa</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q1')">50,000 Pa</button>
+      </div>
+      <div class="quiz-feedback" id="q1-fb">✅ Correct! P = F/A = 200/0.04 = 5,000 Pa</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">2. According to Pascal's Principle, if you press on one side of an enclosed fluid, how is that pressure transmitted?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q2')">Only to the nearest surface</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q2')">Equally in all directions throughout the fluid</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q2')">Only downward due to gravity</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q2')">It dissipates after a few centimetres</button>
+      </div>
+      <div class="quiz-feedback" id="q2-fb">✅ Correct! Pascal's Principle states pressure is transmitted undiminished to all points.</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">3. What happens to pressure when depth doubles in a fluid (all else equal)?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q3')">Stays the same</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q3')">Increases by 4×</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q3')">Doubles (P = ρgh)</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q3')">Halves</button>
+      </div>
+      <div class="quiz-feedback" id="q3-fb">✅ Correct! Since P = ρgh, doubling h doubles P (ρ and g are constant).</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">4. Bernoulli's principle states that in a flowing fluid:</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q4')">Higher velocity means higher pressure</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q4')">Higher velocity means lower pressure</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q4')">Velocity and pressure are independent</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q4')">Pressure is constant throughout the flow</button>
+      </div>
+      <div class="quiz-feedback" id="q4-fb">✅ Correct! Bernoulli: faster flow = lower pressure. This creates aircraft lift!</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">5. Which equation correctly states Boyle's Law?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q5')">P₁/T₁ = P₂/T₂</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q5')">P₁V₁ = P₂V₂</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q5')">V₁/T₁ = V₂/T₂</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q5')">PV = nRT</button>
+      </div>
+      <div class="quiz-feedback" id="q5-fb">✅ Correct! Boyle's Law: at constant temperature, P₁V₁ = P₂V₂.</div>
+    </div>
+
+    <div class="quiz-card">
+      <div class="quiz-q">6. A wooden block of density 700 kg/m³ floats in water (1000 kg/m³). What fraction is ABOVE water?</div>
+      <div class="quiz-options">
+        <button class="quiz-opt" onclick="answer(this, false, 'q6')">70%</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q6')">30%</button>
+        <button class="quiz-opt" onclick="answer(this, true, 'q6')">30% (fraction above = 1 − 700/1000)</button>
+        <button class="quiz-opt" onclick="answer(this, false, 'q6')">50%</button>
+      </div>
+      <div class="quiz-feedback" id="q6-fb">✅ Correct! Submerged fraction = ρ_obj/ρ_fluid = 0.7 → above water = 1 − 0.7 = 30%</div>
+    </div>
+
+    <div style="margin-top:2rem; padding:1.5rem; background:var(--cream); border:1px solid var(--rule); border-radius:4px; text-align:center;">
+      <div style="font-family:'Playfair Display',serif; font-size:1.5rem; font-weight:700; margin-bottom:.5rem;">🎓 Course Complete!</div>
+      <p style="color:var(--muted);">You've covered the full fundamentals of pressure in physics.<br>From P=F/A to Bernoulli and beyond.</p>
+      <button class="btn" style="margin-top:1rem;" onclick="goTo(0)">↩ Back to Overview</button>
+    </div>
+
+    <div class="nav-buttons">
+      <button class="btn secondary" onclick="goTo(11)">← Previous</button>
+      <button class="btn" disabled>Course Complete ✓</button>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  const TOTAL = 13;
+  let current = 0;
+
+  function goTo(n) {
+    document.querySelectorAll('.course-section').forEach(s => s.classList.remove('visible'));
+    document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+    document.getElementById('sec-' + n).classList.add('visible');
+    document.querySelectorAll('.nav-item')[n].classList.add('active');
+    current = n;
+    updateProgress();
+    window.scrollTo({ top: document.getElementById('main').offsetTop - 10, behavior: 'smooth' });
+    // Close sidebar on mobile
+    if (window.innerWidth < 768) document.getElementById('sidebar').classList.remove('open');
+    // Init canvas if needed
+    if (n === 5) drawHydraulic();
+  }
+
+  function updateProgress() {
+    const pct = ((current) / (TOTAL - 1)) * 100;
+    document.getElementById('progress-bar').style.width = pct + '%';
+  }
+
+  function toggleSidebar() {
+    document.getElementById('sidebar').classList.toggle('open');
+  }
+
+  // ── CALCULATORS ──────────────────────────────────
+
+  function calcPressure() {
+    const F = +document.getElementById('force-slider').value;
+    const A = +document.getElementById('area-slider').value * 1e-4;
+    document.getElementById('force-val').textContent = F + ' N';
+    document.getElementById('area-val').textContent = document.getElementById('area-slider').value + ' cm²';
+    const P = F / A;
+    const kpa = (P/1000).toFixed(1);
+    document.getElementById('pressure-result').innerHTML =
+      `Pressure: <span class="res-val">${P.toLocaleString(undefined,{maximumFractionDigits:0})} Pa</span> = ${kpa} kPa`;
+  }
+
+  function convertUnits() {
+    const val = +document.getElementById('unit-input').value;
+    const fromFactor = +document.getElementById('unit-from').value;
+    const pa = val * fromFactor;
+    document.getElementById('unit-result').innerHTML =
+      `<b style="color:var(--gold)">${val}</b> → <br>
+      <span style="color:#aaa">Pa:</span> ${pa.toLocaleString(undefined,{maximumFractionDigits:2})}<br>
+      <span style="color:#aaa">kPa:</span> ${(pa/1000).toFixed(4)}<br>
+      <span style="color:#aaa">atm:</span> ${(pa/101325).toFixed(5)}<br>
+      <span style="color:#aaa">bar:</span> ${(pa/100000).toFixed(5)}<br>
+      <span style="color:#aaa">mmHg:</span> ${(pa/133.322).toFixed(3)}<br>
+      <span style="color:#aaa">psi:</span> ${(pa/6894.76).toFixed(4)}`;
+  }
+  convertUnits();
+
+  function calcHydro() {
+    const h = +document.getElementById('depth-sl').value;
+    const rho = +document.getElementById('fluid-sel').value;
+    document.getElementById('depth-val').textContent = h + ' m';
+    const P_gauge = rho * 9.81 * h;
+    const P_abs = 101325 + P_gauge;
+    document.getElementById('hydro-result').innerHTML =
+      `ρgh = ${rho} × 9.81 × ${h} = <span class="res-val">${(P_gauge/1000).toFixed(2)} kPa</span> (gauge)<br>
+      Absolute = 101.3 + ${(P_gauge/1000).toFixed(2)} = <span style="color:#aaa">${(P_abs/1000).toFixed(2)} kPa</span>`;
+  }
+  calcHydro();
+
+  function calcPascal() {
+    const F1 = +document.getElementById('f1-sl').value;
+    const A1 = +document.getElementById('a1-sl').value;
+    const A2 = +document.getElementById('a2-sl').value;
+    document.getElementById('f1-val').textContent = F1 + ' N';
+    document.getElementById('a1-val').textContent = A1 + ' cm²';
+    document.getElementById('a2-val').textContent = A2 + ' cm²';
+    const P = F1 / (A1 * 1e-4);
+    const F2 = P * (A2 * 1e-4);
+    const ratio = (A2/A1).toFixed(1);
+    document.getElementById('pascal-result').innerHTML =
+      `Pressure transmitted: <span class="res-val">${(P/1000).toFixed(1)} kPa</span><br>
+      Output force F₂ = <span style="color:var(--gold)">${F2.toLocaleString(undefined,{maximumFractionDigits:0})} N</span> — force multiplied ×${ratio}`;
+  }
+  calcPascal();
+
+  function calcBuoy() {
+    const V = +document.getElementById('vol-sl').value / 1000; // m³
+    const rho = +document.getElementById('rho-sl').value;
+    document.getElementById('vol-val').textContent = document.getElementById('vol-sl').value + ' L';
+    document.getElementById('rho-val').textContent = rho + ' kg/m³';
+    const Fb = rho * 9.81 * V;
+    document.getElementById('buoy-result').innerHTML =
+      `Buoyant force = ρ·g·V = ${rho} × 9.81 × ${V.toFixed(3)} = <span class="res-val">${Fb.toFixed(1)} N</span><br>
+      Equivalent to supporting <span style="color:#aaa">${(Fb/9.81).toFixed(1)} kg</span>`;
+  }
+  calcBuoy();
+
+  function calcBoyle() {
+    const P1 = +document.getElementById('p1-sl').value;
+    const V1 = +document.getElementById('v1-sl').value;
+    const V2 = +document.getElementById('v2-sl').value;
+    document.getElementById('p1-val').textContent = P1 + ' kPa';
+    document.getElementById('v1-val').textContent = V1 + ' L';
+    document.getElementById('v2-val').textContent = V2 + ' L';
+    const P2 = (P1 * V1) / V2;
+    document.getElementById('boyle-result').innerHTML =
+      `P₂ = P₁V₁/V₂ = (${P1} × ${V1})/${V2} = <span class="res-val">${P2.toFixed(2)} kPa</span><br>
+      ${V2 < V1 ? 'Volume decreased → Pressure increased ↑' : 'Volume increased → Pressure decreased ↓'}`;
+  }
+  calcBoyle();
+
+  // ── QUIZ ─────────────────────────────────────────
+  function answer(btn, correct, qid) {
+    const opts = btn.closest('.quiz-options').querySelectorAll('.quiz-opt');
+    opts.forEach(o => { o.onclick = null; o.style.cursor = 'default'; });
+    btn.classList.add(correct ? 'correct' : 'wrong');
+    if (!correct) {
+      opts.forEach(o => { if (o.dataset.correct) o.classList.add('correct'); });
+    }
+    const fb = document.getElementById(qid + '-fb');
+    fb.classList.add('show');
+    if (!correct) fb.textContent = '❌ Not quite. ' + fb.textContent.replace('✅ Correct! ','');
+  }
+
+  // ── HYDRAULIC CANVAS ─────────────────────────────
+  function drawHydraulic() {
+    const c = document.getElementById('hydraulic-canvas');
+    if (!c) return;
+    const ctx = c.getContext('2d');
+    ctx.clearRect(0,0,500,200);
+
+    // fluid
+    ctx.fillStyle = '#2a5c8f22';
+    ctx.fillRect(80, 80, 340, 100);
+
+    // left cylinder (small)
+    ctx.strokeStyle = '#2a5c8f';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(60, 40, 50, 140);
+    ctx.fillStyle = '#2a5c8f44';
+    ctx.fillRect(61, 80, 48, 100);
+
+    // right cylinder (large)
+    ctx.strokeRect(320, 40, 120, 140);
+    ctx.fillStyle = '#2a5c8f44';
+    ctx.fillRect(321, 80, 118, 100);
+
+    // pistons
+    ctx.fillStyle = '#0d0d0d';
+    ctx.fillRect(65, 70, 40, 12);
+    ctx.fillRect(325, 50, 110, 12);
+
+    // force arrows
+    ctx.strokeStyle = '#c8373b';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(85,20); ctx.lineTo(85,68); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(80,65); ctx.lineTo(85,70); ctx.lineTo(90,65); ctx.fillStyle='#c8373b'; ctx.fill();
+
+    ctx.strokeStyle = '#b8933c';
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(380,20); ctx.lineTo(380,48); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(375,45); ctx.lineTo(380,50); ctx.lineTo(385,45); ctx.fillStyle='#b8933c'; ctx.fill();
+
+    // labels
+    ctx.font = '11px JetBrains Mono, monospace';
+    ctx.fillStyle = '#c8373b';
+    ctx.fillText('F₁ (small)', 60, 16);
+    ctx.fillStyle = '#b8933c';
+    ctx.fillText('F₂ (large!)', 345, 16);
+    ctx.fillStyle = '#6b6355';
+    ctx.fillText('Small piston A₁', 40, 195);
+    ctx.fillText('Large piston A₂', 300, 195);
+    ctx.fillStyle = '#2a5c8f';
+    ctx.fillText('Same Pressure Throughout (Pascal)', 120, 140);
+  }
+
+  // init
+  calcPressure();
+  updateProgress();
+</script>
+</body>
+</html>
+
